@@ -1,62 +1,98 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(MaterialApp(home: HomeApp()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  Color getButtonColor(String type) {
-    if (type == 'primary') return Colors.blue;
-    if (type == 'secondary') return Colors.green;
-    return Colors.grey;
-  }
-
-  Widget customButton(String label, IconData icon, String type, {bool iconRight = false}) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 10),
-      decoration: BoxDecoration(
-        color: getButtonColor(type),
-        borderRadius: BorderRadius.circular(50),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: iconRight
-            ? [
-                Text(label, style: const TextStyle(color: Colors.white, fontSize: 16)),
-                const SizedBox(width: 8),
-                Icon(icon, color: Colors.white),
-              ]
-            : [
-                Icon(icon, color: Colors.white),
-                const SizedBox(width: 8),
-                Text(label, style: const TextStyle(color: Colors.white, fontSize: 16)),
-              ],
-      ),
-    );
-  }
+class HomeApp extends StatelessWidget {
+  const HomeApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
-        appBar: AppBar(title: const Text("Custom Button ")),
-        body: Center(
-          child: Container(
-            padding: const EdgeInsets.all(100),
-            color: Colors.pink[50],
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                customButton("Primary", Icons.thumb_up, 'primary'),
-                customButton("Secondary", Icons.favorite, 'secondary', iconRight: true),
-                customButton("Disabled", Icons.block, 'disabled'),
-              ],
-            ),
+        appBar: AppBar(
+          title: const Text('Custom Buttons'),
+          backgroundColor: Colors.tealAccent,
+        ),
+        body: Container(
+          margin: const EdgeInsets.all(40),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            spacing: 15,
+            children: [
+              CustomButtons(
+                label: 'Submit',
+                icon: Icons.check,
+                iconleft: true,
+                buttonType: ButtonType.pramary,
+              ),
+              CustomButtons(
+                label: 'Time',
+                icon: Icons.timelapse,
+                iconleft: false,
+                buttonType: ButtonType.secondary,
+              ),
+              CustomButtons(
+                label: 'Account',
+                icon: Icons.account_tree,
+                iconleft: false,
+                buttonType: ButtonType.disabled,
+              ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+enum ButtonType { pramary, secondary, disabled }
+
+class CustomButtons extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final ButtonType buttonType;
+  final bool iconleft;
+
+  const CustomButtons({
+    super.key,
+    required this.label,
+    required this.icon,
+    this.iconleft = true,
+    this.buttonType = ButtonType.pramary,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Color buttonColor;
+    switch (buttonType) {
+      case ButtonType.pramary:
+        buttonColor = Colors.blue;
+        break;
+      case ButtonType.secondary:
+        buttonColor = Colors.green;
+        break;
+      case ButtonType.disabled:
+        buttonColor = Colors.grey;
+        break;
+    }
+    return ElevatedButton(
+      onPressed: () {},
+      style: ElevatedButton.styleFrom(
+        backgroundColor: buttonColor,
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        fixedSize: Size.fromWidth(700),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 10,
+        children: [
+          if (iconleft) Icon(icon, color: Colors.white, size: 20),
+          Text(label, style: TextStyle(color: Colors.white)),
+          if (!iconleft) Icon(icon, color: Colors.white, size: 20),
+        ],
       ),
     );
   }
